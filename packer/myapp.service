@@ -1,0 +1,11 @@
+[Unit]
+Description=My App Container
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/myapp/bootstrap-app.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

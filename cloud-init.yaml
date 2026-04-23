@@ -1,0 +1,12 @@
+#cloud-config
+write_files:
+  - path: /etc/myapp.env
+    permissions: '0600'
+    content: |
+      REGISTRY_IMAGE=${registry_image}
+      IMAGE_TAG=${image_tag}
+      APP_PORT=${app_port}
+
+runcmd:
+  - [ bash, -lc, "systemctl daemon-reload" ]
+  - [ bash, -lc, "systemctl restart myapp.service" ]

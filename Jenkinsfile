@@ -47,7 +47,7 @@ pipeline {
         dir('packer') {
           script {
             env.IMAGE_ID = sh(
-              script: "awk -F, '/artifact,0,id/ {print \\$6}' packer.log | tail -n1",
+              script: 'awk -F, \'/artifact,0,id/ {print $6}\' packer.log | tail -n1',
               returnStdout: true
             ).trim()
 

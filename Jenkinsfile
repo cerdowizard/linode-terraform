@@ -52,7 +52,7 @@ pipeline {
             ).trim()
 
             if (!env.IMAGE_ID) {
-              error("Failed to extract image ID from packer output")
+              error("Failed to extract image ID from Packer output")
             }
 
             echo "Golden image ID: ${env.IMAGE_ID}"
